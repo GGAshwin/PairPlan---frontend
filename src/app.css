@@ -1,0 +1,99 @@
+:root {
+  --color-bg: #121212;
+  --color-primary: #59B292;
+  --color-secondary: #FFC94D;
+  --color-accent: #FA6781;
+  --color-text: #FAE7CB;
+  --color-text-muted: rgba(250, 231, 203, 0.6);
+  --color-surface: rgba(255, 255, 255, 0.05);
+  --color-surface-hover: rgba(255, 255, 255, 0.1);
+  --color-danger: #FA6781;
+  --color-success: #59B292;
+  
+  --glass-bg: rgba(30, 30, 30, 0.7);
+  --glass-border: rgba(89, 178, 146, 0.3);
+  
+  --font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  --border-radius: 12px;
+  --transition-speed: 0.2s;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: color var(--transition-speed);
+}
+a:hover {
+  color: var(--color-text);
+}
+
+button {
+  font-family: inherit;
+  background-color: var(--color-primary);
+  color: var(--color-text);
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-weight: 600;
+  transition: all var(--transition-speed);
+}
+
+button:hover {
+  background-color: var(--color-secondary);
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+input {
+  font-family: inherit;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--glass-border);
+  padding: 0.6rem 1rem;
+  border-radius: var(--border-radius);
+  outline: none;
+  transition: border-color var(--transition-speed);
+}
+
+input:focus {
+  border-color: var(--color-secondary);
+}
+
+input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--border-radius);
+}
+
+#app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  width: 100%;
+}
